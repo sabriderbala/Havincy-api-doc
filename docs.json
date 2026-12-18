@@ -98,6 +98,10 @@
             ]
           },
           {
+            "group": "Tools",
+            "pages": []
+          },
+          {
             "group": "Library & brand",
             "pages": [
               "api-reference/list-assets",
@@ -114,6 +118,14 @@
               "api-reference/get-publication",
               "api-reference/list-publications"
             ]
+          },
+          {
+            "group": "Studios",
+            "pages": []
+          },
+          {
+            "group": "Director",
+            "pages": []
           }
         ]
       }
