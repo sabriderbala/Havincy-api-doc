@@ -1,0 +1,12 @@
+---
+title: "Retry failed generation"
+api: "POST /generations/{id}/retry"
+---
+
+Retries a failed asset with the same prompt, model and settings (credits are charged again; the failed attempt was refunded). Check `failure.retryable` from [Get a generation](/api-reference/get-generation) first: when it is `false` (moderation, source image too small…), follow `failure.hint` and call `generate` with a fixed request instead. Then poll `get_generation`.
+
+Required permission: `generate`. MCP tool: `retry_generation`.
+
+<ParamField path="id" type="integer" required>
+  Failed asset id (from `generate`, `get_generation` or `list_assets`).
+</ParamField>

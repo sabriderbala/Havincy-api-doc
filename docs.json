@@ -86,7 +86,12 @@
           { "group": "Account & models", "pages": ["api-reference/get-account", "api-reference/list-models"] },
           {
             "group": "Generation",
-            "pages": ["api-reference/generate", "api-reference/get-generation", "api-reference/upload-image"]
+            "pages": [
+              "api-reference/generate",
+              "api-reference/get-generation",
+              "api-reference/retry-generation",
+              "api-reference/upload-image"
+            ]
           },
           {
             "group": "Encore effects",
