@@ -1,0 +1,20 @@
+---
+title: "List 3D character animations"
+api: "GET /animations"
+---
+
+Lists the motions (animation clips) that `run_tool` can apply to a humanoid 3D character with the `animate_character` tool: id, name, category. Search with query (words of the name, e.g. "sword") and category (WalkAndRun, Fighting, BodyMovements, DailyActions, Dancing, or a subcategory such as Jumping, Dying, CastingSpell). Also returns game roles (idle, jump, attack, hit, die…) and packs, usable as-is in `run_tool`'s animations. Walk and run are always included with a rig.
+
+Required permission: `read`. MCP tool: `list_animations`.
+
+<ParamField query="query" type="string">
+  Words that must appear in the motion name.
+</ParamField>
+
+<ParamField query="category" type="string">
+  Category or subcategory name.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Max motions (default 60). Range: 1–200.
+</ParamField>

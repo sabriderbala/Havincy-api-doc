@@ -1,0 +1,16 @@
+---
+title: "List Director films"
+api: "GET /director/films"
+---
+
+Lists the account's Director films (multi-scene videos written with the Director agent), newest first.
+
+Required permission: `read`. MCP tool: `list_director_films`.
+
+<ParamField query="limit" type="integer">
+  Page size (default 20). Range: 1–50.
+</ParamField>
+
+<ParamField query="starting_after" type="integer">
+  Cursor: last film id of the previous page.
+</ParamField>

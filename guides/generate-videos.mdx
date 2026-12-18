@@ -37,6 +37,24 @@ Add one reference image to animate it (the model must accept references):
 }
 ```
 
+## Reference-to-video
+
+Models whose `GET /models` entry has `reference_to_video` (Seedance 2.5 and 2.0, MiniMax H3) combine several images, video clips and audio tracks in one shot. Cite each reference in the prompt by type and order: `@Image1`, `@Image2`, `@Video1`, `@Audio1`. Each type is numbered separately, library ids first, then URLs.
+
+```json
+{
+  "modality": "video",
+  "model_id": "fal-seedance-2-5",
+  "prompt": "@Image1 dances in the street with the moves of @Video1, on the beat of @Audio1",
+  "reference_image_urls": ["https://example.com/character.png"],
+  "reference_video_urls": ["https://example.com/dance.mp4"],
+  "reference_audio_urls": ["https://example.com/beat.mp3"],
+  "duration": 10
+}
+```
+
+The `reference_to_video` object gives the limits per type (`max_reference_images`, `max_reference_videos`, `max_reference_audios`, `max_references_total`) and the allowed `durations_seconds`. To reuse files, import them once with [Upload a reference](/api-reference/upload-image) and pass their ids in `reference_asset_ids`.
+
 ## Options
 
 Valid values depend on the model. `GET /models?modality=video` returns for each model:
@@ -44,7 +62,7 @@ Valid values depend on the model. `GET /models?modality=video` returns for each 
 - `options.durations_seconds`
 - `options.aspect_ratios`
 - `options.resolutions`
-- `options.generate_audio` (when the model can generate native sound)
+- `options.native_audio`: `optional` (set `generate_audio`) or `always` (the video always has its own sound: ambience, effects, music)
 
 The cost is given by `credits_per_output`.
 

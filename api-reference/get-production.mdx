@@ -1,0 +1,12 @@
+---
+title: "Get a production"
+api: "GET /productions/{id}"
+---
+
+Returns a Dupe, Inkverse, Arcade, Hitverse or Motion production: status (queued, processing, completed, failed), the Dupe video, the Inkverse pages with PDF / CBZ export links, the Arcade `play_url` (signed, valid 1 day), the Hitverse song (audio, cover, lyrics) / album tracks, or the Motion film (phase, MP4 video, HTML code). Productions take a few minutes: poll every 20-30 seconds.
+
+Required permission: `read`. MCP tool: `get_production`.
+
+<ParamField path="id" type="integer" required>
+  Production id.
+</ParamField>

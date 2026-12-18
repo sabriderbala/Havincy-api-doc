@@ -1,0 +1,40 @@
+---
+title: "Create an Inkverse comic"
+api: "POST /inkverse/productions"
+---
+
+Writes and draws a full comic from an idea (manga, color manga, comic or webtoon): a cover and N pages, with up to 4 Havincy characters (`list_characters`) kept consistent. Credits are charged per rendered page. Runs in the background (several minutes): poll `get_production`, then share the PDF / CBZ links. Pass `series_id` (any chapter id of a ready book) to write the next chapter: cast, faces, style and story carry over and brief becomes the optional direction of the chapter.
+
+Required permission: `generate`. MCP tool: `create_inkverse`.
+
+<ParamField body="brief" type="string">
+  Story idea, characters, tone (max 6000 chars). Required unless `series_id` is set.
+</ParamField>
+
+<ParamField body="series_id" type="integer">
+  Write the next chapter of this Inkverse book (id from `list_productions`).
+</ParamField>
+
+<ParamField body="style" type="string">
+  Drawing style (default `bw_manga`). One of: `bw_manga`, `color_manga`, `comic`, `webtoon`.
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  Page format (default 3:4). One of: `3:4`, `2:3`, `9:16`.
+</ParamField>
+
+<ParamField body="format" type="string">
+  Deprecated alias of `aspect_ratio` (ignored over REST, where format is reserved). One of: `3:4`, `2:3`, `9:16`.
+</ParamField>
+
+<ParamField body="pages" type="integer">
+  Number of pages (default 4). One of: `4`, `8`, `12`, `20`.
+</ParamField>
+
+<ParamField body="language" type="string">
+  Speech bubble language (default fr). One of: `fr`, `en`, `es`, `pt`, `ko`, `de`, `it`, `ja`.
+</ParamField>
+
+<ParamField body="character_ids" type="integer[]">
+  Up to 4 character ids from `list_characters`.
+</ParamField>

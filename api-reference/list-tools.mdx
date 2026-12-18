@@ -1,0 +1,12 @@
+---
+title: "List tools"
+api: "GET /tools"
+---
+
+Lists Havincy tools: ready-made tasks (product ad, packshot, headshot, background removal, image to video, video dubbing, voice-over, music, 3D…) with a fixed model and an optimized prompt. Each tool lists its reference slots (named images to provide, or a video for slots of kind video, required or optional), whether a prompt is used, the allowed aspect ratios, durations, voices and target languages, and its starting credit cost (per second of source video for video tools). Run one with [Run a tool](/api-reference/run-tool). Filter with category: video, image, voice, music or model3d.
+
+Required permission: `read`. MCP tool: `list_tools`.
+
+<ParamField query="category" type="string">
+  Only tools of this category. One of: `video`, `image`, `voice`, `music`, `model3d`.
+</ParamField>

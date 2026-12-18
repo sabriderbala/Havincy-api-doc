@@ -1,0 +1,36 @@
+---
+title: "Create a Hitverse song or album"
+api: "POST /hitverse/productions"
+---
+
+Writes and records a full song from an idea with ElevenLabs Music: lyrics split into timed sections, sung vocals (or instrumental) and a square cover art. Credits: cover + one music minute per minute of length. Runs in the background (a few minutes): poll `get_production`, then share the audio url. To build an album instead, pass `album_title` and `track_ids` (ids of completed Hitverse singles from `list_productions`); no credits are charged for an album.
+
+Required permission: `generate`. MCP tool: `create_hitverse`.
+
+<ParamField body="brief" type="string">
+  Song idea: theme, story, mood, references (max 6000 chars). Required for a song.
+</ParamField>
+
+<ParamField body="genre" type="string">
+  Music genre (default pop). One of: `pop`, `hiphop`, `rnb`, `rock`, `electro`, `house`, `afrobeats`, `latin`, `kpop`, `lofi`, `jazz`, `cinematic`, `christmas`.
+</ParamField>
+
+<ParamField body="voice" type="string">
+  Vocals (default female). One of: `female`, `male`, `duet`, `instrumental`.
+</ParamField>
+
+<ParamField body="minutes" type="integer">
+  Song length in minutes (default 2). One of: `1`, `2`, `3`, `4`.
+</ParamField>
+
+<ParamField body="language" type="string">
+  Lyrics language (default fr). One of: `fr`, `en`, `es`, `pt`, `ko`, `de`, `it`, `ja`.
+</ParamField>
+
+<ParamField body="album_title" type="string">
+  Create an album with this title (with `track_ids`) instead of a song.
+</ParamField>
+
+<ParamField body="track_ids" type="integer[]">
+  Completed Hitverse single ids, in album order.
+</ParamField>

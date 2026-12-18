@@ -5,6 +5,8 @@ api: "POST /generations"
 
 Generates images, videos, voice-overs, music or 3D models and charges credits. Pick a `model_id` from [List models](/api-reference/list-models). Generation is asynchronous: the response contains the created assets with status `queued` or `processing`. Set `wait_seconds` (max 25) to wait for the result, or poll [Get a generation](/api-reference/get-generation).
 
+Reference-to-video models (their List models entry has `reference_to_video`) also accept reference videos and audio tracks. Cite each reference in the prompt by type and order: `@Image1`, `@Video1`, `@Audio1`. See [Generate videos](/guides/generate-videos#reference-to-video).
+
 Required permission: `generate`. MCP tool: `generate`.
 
 <ParamField body="modality" type="string" required>
@@ -36,11 +38,11 @@ Required permission: `generate`. MCP tool: `generate`.
 </ParamField>
 
 <ParamField body="duration" type="integer">
-  Video duration in seconds (see `options.durations_seconds`).
+  Video duration in seconds (see `options.durations_seconds`). Not applicable to music: music models set the track length themselves.
 </ParamField>
 
 <ParamField body="generate_audio" type="boolean">
-  Video: generate native sound when the model supports it.
+  Video: generate native sound when the model supports it (`options.native_audio` is `optional`). Models with `native_audio: "always"` include sound anyway.
 </ParamField>
 
 <ParamField body="voice" type="string">
@@ -52,11 +54,27 @@ Required permission: `generate`. MCP tool: `generate`.
 </ParamField>
 
 <ParamField body="reference_asset_ids" type="integer[]">
-  Library image ids used as references (max 4).
+  Library asset ids used as references: images (max 4 outside reference-to-video), or images, videos and audio for reference-to-video models. Max 12 items.
 </ParamField>
 
 <ParamField body="reference_image_urls" type="string[]">
-  Public `https` image URLs or `data:` URIs used as references (max 4, JPEG/PNG/WEBP, 10 MB).
+  Public `https` image URLs or `data:` URIs used as references (JPEG/PNG/WEBP, 10 MB). Max 12 items.
+</ParamField>
+
+<ParamField body="reference_video_urls" type="string[]">
+  Reference-to-video only: public MP4/MOV URLs (max 50 MB each), cited `@Video1`, `@Video2`… Max 10 items.
+</ParamField>
+
+<ParamField body="reference_audio_urls" type="string[]">
+  Reference-to-video only: public MP3/WAV URLs (max 10 MB each), cited `@Audio1`, `@Audio2`… Max 10 items.
+</ParamField>
+
+<ParamField body="video_mode" type="string">
+  Video: `reference_to_video` forces reference-to-video. Otherwise it is chosen automatically when you send several references, a video or audio reference, or an `@Image1`-style citation.
+</ParamField>
+
+<ParamField body="skill_id" type="string">
+  Optional skill (e.g. `image/upscale_resolution`) applied to the prompt. Must match the modality.
 </ParamField>
 
 <ParamField body="wait_seconds" type="integer" default="0">

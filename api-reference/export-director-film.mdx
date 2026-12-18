@@ -1,0 +1,12 @@
+---
+title: "Export a Director film"
+api: "POST /director/films/{id}/exports"
+---
+
+Renders the current timeline of a Director film into the final video (needs the scene videos). The render runs in the background: poll `get_director_film` until film is present.
+
+Required permission: `generate`. MCP tool: `export_director_film`.
+
+<ParamField path="id" type="integer" required>
+  Film id.
+</ParamField>

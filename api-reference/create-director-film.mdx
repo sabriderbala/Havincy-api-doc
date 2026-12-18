@@ -1,0 +1,36 @@
+---
+title: "Create a Director film"
+api: "POST /director/films"
+---
+
+Creates a Director film and optionally sends a first message to the Director agent, which writes the script and the scenes. Nothing is generated or charged here: the agent quotes the cost of the storyboard, videos and sound and only generates after you accept in `message_director_agent`.
+
+Required permission: `generate`. MCP tool: `create_director_film`.
+
+<ParamField body="message" type="string">
+  Brief for the agent (idea, tone, length, audience).
+</ParamField>
+
+<ParamField body="title" type="string">
+  Film title (the agent can rename it).
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  Format (default 16:9). One of: `9:16`, `16:9`, `1:1`.
+</ParamField>
+
+<ParamField body="world_id" type="integer">
+  Place id from `list_characters` (optional: the agent can pick or create one).
+</ParamField>
+
+<ParamField body="character_ids" type="integer[]">
+  0 to 3 character ids (optional: the agent can pick or create them).
+</ParamField>
+
+<ParamField body="project_id" type="integer">
+  Project id from `list_projects` (default: most recent).
+</ParamField>
+
+<ParamField body="wait_seconds" type="integer">
+  Wait up to N seconds for the agent's reply. Range: 0–25.
+</ParamField>

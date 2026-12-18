@@ -1,0 +1,36 @@
+---
+title: "Create a Dupe video"
+api: "POST /dupe/productions"
+---
+
+Remakes a viral video from `list_dupe_videos`, keeping its motion, framing, rhythm and sound. mode=character (default): the main person becomes the given subject (exactly one of `image_url`, `asset_id` or `character_id`). mode=remix: keeps the person or the faceless video and only changes what `changes` describes (topic, product, text, setting); a reference image is optional. Charges the video swap credits (depends on duration and quality). Runs in the background: poll `get_production`.
+
+Required permission: `generate`. MCP tool: `create_dupe`.
+
+<ParamField body="video_id" type="integer" required>
+  Viral video id from `list_dupe_videos`.
+</ParamField>
+
+<ParamField body="mode" type="string">
+  character (default) or remix. One of: `character`, `remix`.
+</ParamField>
+
+<ParamField body="changes" type="string">
+  What to change (required for remix, max 600 chars).
+</ParamField>
+
+<ParamField body="image_url" type="string">
+  Subject / reference photo as public https URL or data URI.
+</ParamField>
+
+<ParamField body="asset_id" type="integer">
+  Library image asset id.
+</ParamField>
+
+<ParamField body="character_id" type="integer">
+  Character id from `list_characters`.
+</ParamField>
+
+<ParamField body="quality" type="string">
+  standard (720p, default) or hd (1080p). One of: `standard`, `hd`.
+</ParamField>

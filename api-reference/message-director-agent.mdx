@@ -1,0 +1,20 @@
+---
+title: "Message the Director agent"
+api: "POST /director/films/{id}/messages"
+---
+
+Sends a message to the Director agent of a film. The agent rewrites the script and scenes, edits the timeline (trim, reorder, volume) and, only when your message explicitly accepts a quoted cost, generates the storyboard, the videos, voice-overs, dialogues or music. Replies are processed in the background: set `wait_seconds` or poll `get_director_film` (agent.thinking).
+
+Required permission: `generate`. MCP tool: `message_director_agent`.
+
+<ParamField path="id" type="integer" required>
+  Film id.
+</ParamField>
+
+<ParamField body="message" type="string" required>
+  Your message to the agent (e.g. 'make it 3 minutes', 'yes, generate the storyboard').
+</ParamField>
+
+<ParamField body="wait_seconds" type="integer">
+  Wait up to N seconds for the reply (default 0). Range: 0–25.
+</ParamField>
