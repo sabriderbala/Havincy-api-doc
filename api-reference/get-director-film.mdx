@@ -1,0 +1,12 @@
+---
+title: "Get a Director film"
+api: "GET /director/films/{id}"
+---
+
+Returns a Director film: status, scenes with storyboard and video URLs, sound tracks, the exported film when ready, and the latest Director agent messages.
+
+Required permission: `read`. MCP tool: `get_director_film`.
+
+<ParamField path="id" type="integer" required>
+  Film id.
+</ParamField>

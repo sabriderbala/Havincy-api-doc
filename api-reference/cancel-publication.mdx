@@ -1,0 +1,12 @@
+---
+title: "Cancel publication"
+api: "POST /social/publications/{id}/cancel"
+---
+
+Cancels a social publication that has not been sent yet (scheduled, ready, draft or failed): it will not be posted. Publications already publishing or published cannot be cancelled.
+
+Required permission: `publish`. MCP tool: `cancel_publication`.
+
+<ParamField path="id" type="integer" required>
+  Publication id (from `list_publications`).
+</ParamField>

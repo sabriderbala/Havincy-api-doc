@@ -1,34 +1,101 @@
 ---
 title: "Tools reference"
-description: "The tools exposed by the Havincy MCP server."
+description: "The 38 tools exposed by the Havincy MCP server."
 icon: "toolbox"
 ---
 
 Each tool maps to a REST endpoint with the same parameters and response. See the [API reference](/api-reference/introduction) for full schemas.
 
+The server only lists the tools allowed by the permissions you granted: **read**, **generate** or **publish**.
+
+## Account and models
+
 | Tool | Permission | What it does | REST equivalent |
 | --- | --- | --- | --- |
-| `get_account` | read | Workspace, credit balance, plan, rate limit | `GET /account` |
-| `list_models` | read | Models by modality with costs and valid options | `GET /models` |
-| `generate` | generate | Generate images, videos, voice, music or 3D | `POST /generations` |
-| `get_generation` | read | Status and URLs of generated assets | `GET /generations/{id}` |
-| `list_assets` | read | Browse the media library | `GET /assets` |
-| `upload_image` | generate | Import an image from a URL (free) | `POST /uploads` |
-| `list_encore_effects` | read | Viral video effects and their cost | `GET /encore/effects` |
-| `create_encore` | generate | Turn a photo into an Encore video | `POST /encore/creations` |
-| `get_encore_creation` | read | Status and share link of an Encore video | `GET /encore/creations/{id}` |
-| `list_characters` | read | Reusable Havincy characters | `GET /characters` |
-| `list_brand_kits` | read | Brand kits (tone, audience, colors…) | `GET /brand_kits` |
-| `list_projects` | read | Workspace projects | `GET /projects` |
-| `list_social_accounts` | read | Connected social accounts | `GET /social/accounts` |
-| `publish_to_social` | publish | Publish or schedule media | `POST /social/publications` |
-| `get_publication` | read | Publication status per platform | `GET /social/publications/{id}` |
-| `list_publications` | read | Recent publications | `GET /social/publications` |
+| `get_account` | read | Workspace, credit balance, plan, rate limit | [`GET /account`](/api-reference/get-account) |
+| `list_models` | read | Models by modality with costs and valid options | [`GET /models`](/api-reference/list-models) |
+
+## Generation
+
+| Tool | Permission | What it does | REST equivalent |
+| --- | --- | --- | --- |
+| `generate` | generate | Generate images, videos, voice, music or 3D | [`POST /generations`](/api-reference/generate) |
+| `get_generation` | read | Status, URLs and failure reason of generated assets | [`GET /generations/{id}`](/api-reference/get-generation) |
+| `retry_generation` | generate | Retry a failed asset with the same settings | [`POST /generations/{id}/retry`](/api-reference/retry-generation) |
+| `upload_image` | generate | Import an image, video or audio file from a URL (free) | [`POST /uploads`](/api-reference/upload-image) |
+
+## Encore effects
+
+| Tool | Permission | What it does | REST equivalent |
+| --- | --- | --- | --- |
+| `list_encore_effects` | read | Viral video effects and their cost | [`GET /encore/effects`](/api-reference/list-encore-effects) |
+| `create_encore` | generate | Turn a photo into an Encore video | [`POST /encore/creations`](/api-reference/create-encore) |
+| `get_encore_creation` | read | Status and share link of an Encore video | [`GET /encore/creations/{id}`](/api-reference/get-encore-creation) |
+| `list_characters` | read | Reusable Havincy characters | [`GET /characters`](/api-reference/list-characters) |
+
+## Tools
+
+Ready-made tasks (product ad, packshot, headshot, background removal, upscale, image to video, dubbing, voice-over, music, 3D…) with a fixed model and a tuned prompt.
+
+| Tool | Permission | What it does | REST equivalent |
+| --- | --- | --- | --- |
+| `list_tools` | read | Tools with their reference slots, options and cost | [`GET /tools`](/api-reference/list-tools) |
+| `run_tool` | generate | Run a tool with references keyed by slot | [`POST /tools/{id}/runs`](/api-reference/run-tool) |
+| `list_animations` | read | Motions for the `animate_character` tool | [`GET /animations`](/api-reference/list-animations) |
+
+## Studios
+
+Guided productions that run in the background for a few minutes. Poll `get_production` for the result.
+
+| Tool | Permission | What it does | REST equivalent |
+| --- | --- | --- | --- |
+| `list_productions` | read | Recent productions of every studio | [`GET /productions`](/api-reference/list-productions) |
+| `get_production` | read | Status and outputs of a production | [`GET /productions/{id}`](/api-reference/get-production) |
+| `list_dupe_videos` | read | Viral videos available for Dupe | [`GET /dupe/videos`](/api-reference/list-dupe-videos) |
+| `create_dupe` | generate | Remake a viral video with your subject | [`POST /dupe/productions`](/api-reference/create-dupe) |
+| `create_inkverse` | generate | Write and draw a comic, manga or webtoon | [`POST /inkverse/productions`](/api-reference/create-inkverse) |
+| `create_hitverse` | generate | Write and record a song, or build an album | [`POST /hitverse/productions`](/api-reference/create-hitverse) |
+| `create_storyverse` | generate | Make a short story video | [`POST /storyverse/productions`](/api-reference/create-storyverse) |
+| `create_animeverse` | generate | Make an anime episode, dubbed and subtitled | [`POST /animeverse/productions`](/api-reference/create-animeverse) |
+| `create_arcade_game` | generate | Code a playable HTML5 game | [`POST /arcade/games`](/api-reference/create-arcade-game) |
+| `revise_arcade_game` | generate | Edit an Arcade game from an instruction | [`POST /arcade/games/{id}/revisions`](/api-reference/revise-arcade-game) |
+| `create_motion_film` | generate | Make a video written in code by a language model | [`POST /motion/films`](/api-reference/create-motion-film) |
+
+## Director
+
+Multi-scene films written with the Director agent. The agent quotes the cost and only generates after you accept it.
+
+| Tool | Permission | What it does | REST equivalent |
+| --- | --- | --- | --- |
+| `list_director_films` | read | Director films, newest first | [`GET /director/films`](/api-reference/list-director-films) |
+| `create_director_film` | generate | Create a film and brief the agent | [`POST /director/films`](/api-reference/create-director-film) |
+| `get_director_film` | read | Scenes, sound, export and agent messages | [`GET /director/films/{id}`](/api-reference/get-director-film) |
+| `message_director_agent` | generate | Send a message to the Director agent | [`POST /director/films/{id}/messages`](/api-reference/message-director-agent) |
+| `export_director_film` | generate | Render the timeline into the final video | [`POST /director/films/{id}/exports`](/api-reference/export-director-film) |
+
+## Library and brand
+
+| Tool | Permission | What it does | REST equivalent |
+| --- | --- | --- | --- |
+| `list_assets` | read | Browse the media library | [`GET /assets`](/api-reference/list-assets) |
+| `list_brand_kits` | read | Brand kits (tone, audience, colors…) | [`GET /brand_kits`](/api-reference/list-brand-kits) |
+| `list_projects` | read | Workspace projects | [`GET /projects`](/api-reference/list-projects) |
+
+## Social publishing
+
+| Tool | Permission | What it does | REST equivalent |
+| --- | --- | --- | --- |
+| `list_social_accounts` | read | Connected social accounts | [`GET /social/accounts`](/api-reference/list-social-accounts) |
+| `publish_to_social` | publish | Publish or schedule media | [`POST /social/publications`](/api-reference/publish-to-social) |
+| `get_publication` | read | Publication status per platform | [`GET /social/publications/{id}`](/api-reference/get-publication) |
+| `list_publications` | read | Recent publications | [`GET /social/publications`](/api-reference/list-publications) |
+| `cancel_publication` | publish | Cancel a publication not sent yet | [`POST /social/publications/{id}/cancel`](/api-reference/cancel-publication) |
+| `retry_publication` | publish | Retry the failed deliveries of a publication | [`POST /social/publications/{id}/retry`](/api-reference/retry-publication) |
 
 ## Tool annotations
 
-Read-only tools are marked `readOnlyHint: true`. `publish_to_social` is marked `destructiveHint: true` and is only listed when the user granted the **publish** permission, so assistants ask for confirmation before posting.
+Read-only tools are marked `readOnlyHint: true`. `publish_to_social` and `cancel_publication` are marked `destructiveHint: true`, so assistants ask for confirmation first. Publishing tools are only listed when the user granted the **publish** permission.
 
 ## Results
 
-Tools return the JSON result as text and `structuredContent`, plus `resource_link` items pointing to finished images and videos, so clients can display or download them directly.
+Tools return the JSON result as text and `structuredContent`, plus `resource_link` items pointing to finished images, videos and audio, so clients can display or download them directly. A failed tool call returns `isError: true` with a readable message (see [Errors](/errors)).

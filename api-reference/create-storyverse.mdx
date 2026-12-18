@@ -1,0 +1,44 @@
+---
+title: "Create a StoryVerse story video"
+api: "POST /storyverse/productions"
+---
+
+Turns an idea into a finished story video of 10 seconds to 2 minutes (TikTok / Reels / Shorts): the AI writes a micro-story (hook, twist, payoff), designs a consistent cast, draws a storyboard, films each scene with lip-synced voices and sound effects, then edits everything with background music and burned-in captions. Styles: fruit (viral fruit-people drama), kids, anime, `short_drama`, `animated_3d`, gta, roblox, minecraft, ghibli, claymation. Quality: standard (fast, cheapest), ultra (best faces and acting), max (whole story in one single take, when the model allows it). Up to 3 Havincy characters (`list_characters`) can star in it. Credits are charged per render (character sheets, storyboard images, video clips, music) and refunded for renders that fail; video is the main cost and grows with seconds and quality. Runs in the background (roughly 5 to 20 minutes): poll `get_production` until status is completed, then share video.url and the suggested caption. Pass `series_id` (the id of any completed episode of a story) to film the next episode: cast, faces, voices, style and format carry over, brief becomes the optional direction of the episode, and only seconds and quality can change.
+
+Required permission: `generate`. MCP tool: `create_storyverse`.
+
+<ParamField body="brief" type="string">
+  Story idea: characters, situation, tone, twist (max 6000 chars). Required unless `series_id` is set.
+</ParamField>
+
+<ParamField body="series_id" type="integer">
+  Film the next episode of this StoryVerse story (id from `list_productions`).
+</ParamField>
+
+<ParamField body="style" type="string">
+  Visual style and genre (default fruit). One of: `fruit`, `kids`, `anime`, `short_drama`, `animated_3d`, `gta`, `roblox`, `minecraft`, `ghibli`, `claymation`.
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  Aspect ratio (default 9:16). One of: `9:16`, `16:9`.
+</ParamField>
+
+<ParamField body="seconds" type="integer">
+  Video length in seconds (default 15). One of: `10`, `15`, `20`, `30`, `45`, `60`, `90`, `120`.
+</ParamField>
+
+<ParamField body="quality" type="string">
+  Video model tier (default standard). One of: `standard`, `ultra`, `max`.
+</ParamField>
+
+<ParamField body="language" type="string">
+  Spoken language of the dialogue (default fr). One of: `fr`, `en`, `es`, `pt`, `ko`, `de`, `it`, `ja`.
+</ParamField>
+
+<ParamField body="captions" type="string">
+  Burn the dialogue in as captions (default on). One of: `on`, `off`.
+</ParamField>
+
+<ParamField body="character_ids" type="integer[]">
+  Up to 3 character ids from `list_characters`.
+</ParamField>

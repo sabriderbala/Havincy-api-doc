@@ -1,0 +1,16 @@
+---
+title: "Revise an Arcade game"
+api: "POST /arcade/games/{id}/revisions"
+---
+
+Edits a completed Arcade game from an instruction (e.g. 'add a boss', 'make it harder'). Runs in the background: poll `get_production` until revising is gone, then share the new `play_url`. For a studio game the request is one more build round: write it like a player's playtest note; it is tested by the bot before delivery.
+
+Required permission: `generate`. MCP tool: `revise_arcade_game`.
+
+<ParamField path="id" type="integer" required>
+  Arcade production id.
+</ParamField>
+
+<ParamField body="request" type="string" required>
+  What to change in the game.
+</ParamField>

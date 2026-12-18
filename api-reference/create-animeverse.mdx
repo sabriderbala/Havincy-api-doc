@@ -1,0 +1,48 @@
+---
+title: "Create an AnimeVerse anime episode"
+api: "POST /animeverse/productions"
+---
+
+Turns an idea into a finished, coherent anime episode of 10 seconds to 5 minutes, 16:9 (YouTube) or 9:16: the AI writes the episode, draws a professional model sheet for each character, draws a full-color key frame of every 15-second scene from those sheets, then Kling 4.5 animates each scene from its key frame to the next one (so faces, outfits and sets stay consistent) with its own character voices and sound effects, in 1080p or in a 480p draft about four times cheaper. Everything is edited with background music and burned-in subtitles, which can be in another language than the voices (Japanese voices, English subtitles). Anime genres: shonen, isekai, shojo, `slice_of_life`, mecha, cyberpunk, `dark_fantasy`, supernatural, chibi, `retro_90s`. Up to 3 Havincy characters (`list_characters`) can star in it. Credits are charged per render (sheets, key frames, clips, music) and refunded for renders that fail; animation is the main cost and grows with seconds. Runs in the background (roughly 10 to 25 minutes): poll `get_production` until status is completed, then share video.url. Pass `series_id` (any completed episode) to animate the next episode with the same cast and voices; only seconds and resolution can change.
+
+Required permission: `generate`. MCP tool: `create_animeverse`.
+
+<ParamField body="brief" type="string">
+  Episode idea: characters, world, conflict, tone (max 6000 chars). Required unless `series_id` is set.
+</ParamField>
+
+<ParamField body="series_id" type="integer">
+  Animate the next episode of this AnimeVerse series (id from `list_productions`).
+</ParamField>
+
+<ParamField body="style" type="string">
+  Anime genre and look (default shonen). One of: `shonen`, `isekai`, `shojo`, `slice_of_life`, `mecha`, `cyberpunk`, `dark_fantasy`, `supernatural`, `chibi`, `retro_90s`.
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  Aspect ratio (default 16:9). One of: `16:9`, `9:16`.
+</ParamField>
+
+<ParamField body="seconds" type="integer">
+  Episode length in seconds, 300 max (default 15). One of: `10`, `15`, `20`, `30`, `45`, `60`, `90`, `120`, `180`, `240`, `300`.
+</ParamField>
+
+<ParamField body="resolution" type="string">
+  Animation resolution: 1080p (default) or a 480p draft, about four times cheaper. One of: `1080p`, `480p`.
+</ParamField>
+
+<ParamField body="language" type="string">
+  Spoken language of the characters' voices (default fr). One of: `ja`, `ko`, `zh`, `fr`, `en`, `es`, `pt`, `de`, `it`.
+</ParamField>
+
+<ParamField body="subtitle_language" type="string">
+  Language of the burned-in subtitles (default: the spoken language). One of: `ja`, `ko`, `zh`, `fr`, `en`, `es`, `pt`, `de`, `it`.
+</ParamField>
+
+<ParamField body="captions" type="string">
+  Burn the dialogue in as subtitles (default on). One of: `on`, `off`.
+</ParamField>
+
+<ParamField body="character_ids" type="integer[]">
+  Up to 3 character ids from `list_characters`.
+</ParamField>

@@ -86,7 +86,12 @@
           { "group": "Account & models", "pages": ["api-reference/get-account", "api-reference/list-models"] },
           {
             "group": "Generation",
-            "pages": ["api-reference/generate", "api-reference/get-generation", "api-reference/upload-image"]
+            "pages": [
+              "api-reference/generate",
+              "api-reference/get-generation",
+              "api-reference/retry-generation",
+              "api-reference/upload-image"
+            ]
           },
           {
             "group": "Encore effects",
@@ -95,6 +100,36 @@
               "api-reference/create-encore",
               "api-reference/get-encore-creation",
               "api-reference/list-characters"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": ["api-reference/list-tools", "api-reference/run-tool", "api-reference/list-animations"]
+          },
+          {
+            "group": "Studios",
+            "pages": [
+              "api-reference/list-productions",
+              "api-reference/get-production",
+              "api-reference/list-dupe-videos",
+              "api-reference/create-dupe",
+              "api-reference/create-inkverse",
+              "api-reference/create-hitverse",
+              "api-reference/create-storyverse",
+              "api-reference/create-animeverse",
+              "api-reference/create-arcade-game",
+              "api-reference/revise-arcade-game",
+              "api-reference/create-motion-film"
+            ]
+          },
+          {
+            "group": "Director",
+            "pages": [
+              "api-reference/list-director-films",
+              "api-reference/create-director-film",
+              "api-reference/get-director-film",
+              "api-reference/message-director-agent",
+              "api-reference/export-director-film"
             ]
           },
           {
@@ -112,7 +147,9 @@
               "api-reference/list-social-accounts",
               "api-reference/publish-to-social",
               "api-reference/get-publication",
-              "api-reference/list-publications"
+              "api-reference/list-publications",
+              "api-reference/cancel-publication",
+              "api-reference/retry-publication"
             ]
           }
         ]

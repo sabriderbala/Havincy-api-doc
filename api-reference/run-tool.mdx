@@ -1,0 +1,52 @@
+---
+title: "Run a tool"
+api: "POST /tools/{id}/runs"
+---
+
+Runs a Havincy tool (see `list_tools`) and charges credits. Pass references as an object keyed by the tool's slot keys, each value being a library asset id or a public https URL / data URI (imported for free): an image, a MP4/MOV video for slots of kind video, or a library 3D model id for slots of kind model3d, e.g. `{"product": 123, "logo": "https://…/logo.png"}`. Video tools (dubbing) charge per second of the source video and take `target_language`. Required slots must be filled. `prompt` is the direction (for voice tools: the exact text to speak). Generation is asynchronous: set `wait_seconds` (max 25) or poll `get_generation`. Never retry after a timeout or network error: an identical call within 10 minutes returns the already launched generation without charging again (pass `force_new` only to deliberately create another one).
+
+Required permission: `generate`. MCP tool: `run_tool`.
+
+<ParamField path="id" type="string" required>
+  Tool slug from `list_tools`.
+</ParamField>
+
+<ParamField body="references" type="object">
+  Slot key → library asset id or image / video URL (data URI for images).
+</ParamField>
+
+<ParamField body="prompt" type="string">
+  Direction (or the text to speak for voice tools). Max 4000 characters.
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  One of the tool's `aspect_ratios` (default: the first).
+</ParamField>
+
+<ParamField body="duration" type="integer">
+  Video tools: one of the tool's durations in seconds (default: the first).
+</ParamField>
+
+<ParamField body="voice" type="string">
+  Voice tools: voice id from the tool's voices.
+</ParamField>
+
+<ParamField body="target_language" type="string">
+  Dubbing tools: language code from the tool's languages (e.g. en, es, ja). Default: en.
+</ParamField>
+
+<ParamField body="animations" type="(integer | string)[]">
+  `animate_character`: motions to apply, as ids or names from `list_animations`, or game roles (idle, jump, attack, hit, die…). Walk and run are always included. Default: idle, jump, attack. Max 6 items.
+</ParamField>
+
+<ParamField body="height_meters" type="number">
+  `rig_character` / `animate_character`: character height in meters (default 1.7). Range: 0.2–5.
+</ParamField>
+
+<ParamField body="wait_seconds" type="integer">
+  Wait up to N seconds for completion (default 0). Range: 0–25.
+</ParamField>
+
+<ParamField body="force_new" type="boolean">
+  Launch again even if an identical call was made in the last 10 minutes (charges again).
+</ParamField>

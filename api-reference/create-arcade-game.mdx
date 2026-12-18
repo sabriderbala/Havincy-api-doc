@@ -1,0 +1,56 @@
+---
+title: "Create an Arcade game"
+api: "POST /arcade/games"
+---
+
+Codes a playable HTML5 game (2D or 3D) from a description, optionally with generated Havincy assets (art, music, 3D model). Runs in the background (a few minutes): poll `get_production` and share its `play_url`. Edit it afterwards with `revise_arcade_game`. dimension "studio" builds an advanced 3D game instead (15-40 minutes, costs much more): key art, rigged and animated 3D characters (cast), 3D props, a multi-file project built in rounds on the Havincy game engine, played by a test bot and reviewed by critics before delivery; `get_production` then reports its phase, assets, test report and critic notes.
+
+Required permission: `generate`. MCP tool: `create_arcade_game`.
+
+<ParamField body="brief" type="string" required>
+  Game description: goal, controls, theme (max 6000 chars).
+</ParamField>
+
+<ParamField body="genre" type="string">
+  Game genre (default runner). One of: `runner`, `shooter`, `crowd`, `racing`, `party`, `adventure`, `action`, `strategy`, `maze`, `puzzle`, `platformer`.
+</ParamField>
+
+<ParamField body="dimension" type="string">
+  2d, 3d or studio (default 2d). One of: `2d`, `3d`, `studio`.
+</ParamField>
+
+<ParamField body="cast" type="integer">
+  studio: animated characters, hero included (default 1). One of: `1`, `2`, `3`.
+</ParamField>
+
+<ParamField body="props" type="integer">
+  studio: generated 3D props (default 0). One of: `0`, `2`, `4`.
+</ParamField>
+
+<ParamField body="rounds" type="integer">
+  studio: build rounds, 1 = playable demo, 3 = full game (default 1). One of: `1`, `2`, `3`.
+</ParamField>
+
+<ParamField body="level_scene_id" type="integer">
+  studio: id of a Previz scene of the account used as the level layout.
+</ParamField>
+
+<ParamField body="models" type="string">
+  studio: generated (3D characters and props generated for the game, default) or library (built-in low-poly models, no 3D generation: cast and props are ignored). One of: `generated`, `library`.
+</ParamField>
+
+<ParamField body="hero_model" type="string">
+  studio with models=library: hero picked from the low-poly library (default: chosen by the designer). One of: `adventurer`, `knight`, `mage`, `ninja`, `pirate`, `archer`, `soldier`, `astronaut`, `robot`, `villager`, `alien`, `zombie`, `skeleton`, `goblin`, `orc`, `viking`, `cowboy`, `witch`, `elf`, `monk`, `cleric`, `slime`, `wolf`, `bear`, `dragon`, `spider`, `bat`, `ghost`, `yeti`, `cyclops`, `demon`, `mushroom`, `crab`, `bee`, `chicken`, `pig`, `deer`, `cactus`, `treant`, `cthulhu`, `kart`, `racecar`, `truck`, `tank`, `spaceship`.
+</ParamField>
+
+<ParamField body="coder_model" type="string">
+  Language model that designs and writes the game code (default claude-opus-5-5). The code credits follow its token price (e.g. gpt-6-3-astra costs about 2x). One of: `claude-opus-5-5`, `gpt-6-3-astra`, `claude-fable-5-2`, `gpt-6-astra`, `gpt-6-sol`, `gemini-4-argon`.
+</ParamField>
+
+<ParamField body="quality" type="string">
+  studio: standard (default) or pro: the model reasons longer, critiques harder and polishes the look further. Code credits x1.6. One of: `standard`, `pro`.
+</ParamField>
+
+<ParamField body="assets" type="string[]">
+  Havincy assets to generate for the game (model3d needs 3d; studio only takes music). Each adds credits.
+</ParamField>

@@ -1,0 +1,16 @@
+---
+title: "List Dupe viral videos"
+api: "GET /dupe/videos"
+---
+
+Lists the viral TikTok / Reels / Shorts videos available for Dupe, most viewed first, with views, likes, duration and preview URL. Pass a video id to `create_dupe`.
+
+Required permission: `read`. MCP tool: `list_dupe_videos`.
+
+<ParamField query="platform" type="string">
+  Only this platform (tiktok, instagram, youtube).
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Max videos (default 20). Range: 1–50.
+</ParamField>

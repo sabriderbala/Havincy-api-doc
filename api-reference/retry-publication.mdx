@@ -1,0 +1,12 @@
+---
+title: "Retry publication"
+api: "POST /social/publications/{id}/retry"
+---
+
+Retries the failed platform deliveries of a social publication. A delivery the publishing provider already received resumes its status check instead of posting twice.
+
+Required permission: `publish`. MCP tool: `retry_publication`.
+
+<ParamField path="id" type="integer" required>
+  Publication id (from `list_publications`).
+</ParamField>

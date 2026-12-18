@@ -1,14 +1,22 @@
 ---
-title: "Upload an image"
+title: "Upload a reference"
 api: "POST /uploads"
 ---
 
-Imports an image into the library (free, no credits) so you can reuse it as a reference in generations or Encore effects. Send either `image_url` (JSON) or `file` (multipart). The image type is detected from its bytes.
+Imports a reference into the library (free, no credits) so you can reuse it in generations, tools or Encore effects. Send exactly one of `image_url`, `video_url` or `audio_url` (JSON), or an image `file` (multipart). Videos and audio tracks are used as references by [reference-to-video models](/guides/generate-videos#reference-to-video).
 
 Required permission: `generate`. MCP tool: `upload_image`.
 
 <ParamField body="image_url" type="string">
   Public `https` URL or `data:image/...;base64,` URI. JPEG, PNG or WEBP, max 10 MB.
+</ParamField>
+
+<ParamField body="video_url" type="string">
+  Video clip: public `https` URL or data URI. MP4 or MOV, max 50 MB.
+</ParamField>
+
+<ParamField body="audio_url" type="string">
+  Audio track: public `https` URL or data URI. MP3 or WAV, max 10 MB.
 </ParamField>
 
 <ParamField body="file" type="file">

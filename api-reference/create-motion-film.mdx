@@ -1,0 +1,40 @@
+---
+title: "Create a Motion film"
+api: "POST /motion/films"
+---
+
+Creates a video written entirely in code by a language model (no video model): the model storyboards the brief, writes an animated HTML page (three.js, GSAP, canvas, SVG), Havincy runs it in a browser, fixes errors, has it critiqued on key frames, then renders it frame by frame to an MP4 (1080p, 30 fps). Best for motion design, kinetic typography, 3D product shots, infographics and abstract visuals. Runs in the background (5-20 minutes): poll `get_production` and share its video. Credits are charged on delivery and follow the model's token price (e.g. gpt-6-3-astra costs about 2x).
+
+Required permission: `generate`. MCP tool: `create_motion_film`.
+
+<ParamField body="brief" type="string" required>
+  What the film shows: subject, text on screen, mood, ending (max 6000 chars).
+</ParamField>
+
+<ParamField body="coder_model" type="string">
+  Language model that writes the film (default claude-opus-5-5). One of: `claude-opus-5-5`, `gpt-6-3-astra`, `claude-fable-5-2`, `gpt-6-astra`, `gpt-6-sol`, `gemini-4-argon`.
+</ParamField>
+
+<ParamField body="seconds" type="integer">
+  Duration in seconds (default 15). One of: `5`, `10`, `15`, `20`, `30`.
+</ParamField>
+
+<ParamField body="aspect_ratio" type="string">
+  Aspect ratio (default 16:9). One of: `16:9`, `9:16`, `1:1`.
+</ParamField>
+
+<ParamField body="style" type="string">
+  Visual direction (default auto: the model picks). One of: `auto`, `kinetic_type`, `product_3d`, `abstract`, `data_story`, `cinematic`, `retro`.
+</ParamField>
+
+<ParamField body="language" type="string">
+  Language of the text on screen, ISO code such as en or fr (default: the account locale).
+</ParamField>
+
+<ParamField body="quality" type="string">
+  standard (default) or pro: longer reasoning, up to 3 critique rounds on more key frames and real motion blur. Film credits x1.6. One of: `standard`, `pro`.
+</ParamField>
+
+<ParamField body="music" type="boolean">
+  Add a soundtrack composed to the storyboard beats (ElevenLabs Music, default true, charged separately).
+</ParamField>

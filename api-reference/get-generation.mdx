@@ -5,6 +5,17 @@ api: "GET /generations/{id}"
 
 Returns the status and file URLs of an asset created by a generation, an Encore creation or an upload. Status is `queued`, `processing`, `completed` or `failed`.
 
+A failed asset carries `failure_reason` and a `failure` object:
+
+| Field | Description |
+| --- | --- |
+| `code` | `real_person`, `content_policy`, `image_too_small`, `image_too_large`, `face_not_detected`, `unsupported_input`, `duration`, `prompt_too_long`, `invalid_settings`, `timeout`, `busy` or `generic`. |
+| `message` | Readable reason, in the user's language. |
+| `hint` | What to change before trying again. |
+| `retryable` | `true` when the same request can succeed: retry it with [Retry failed generation](/api-reference/retry-generation). Otherwise follow `hint` and call `generate` again. |
+
+Failed generations are refunded.
+
 Required permission: `read`. MCP tool: `get_generation` (accepts several `asset_ids`).
 
 <ParamField path="id" type="integer" required>

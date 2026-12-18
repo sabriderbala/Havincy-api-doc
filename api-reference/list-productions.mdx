@@ -1,0 +1,20 @@
+---
+title: "List productions"
+api: "GET /productions"
+---
+
+Lists the account's guided productions, newest first: Dupe videos (viral video remakes), Inkverse comics (manga / comic / webtoon), Arcade games (playable HTML5), Hitverse songs and albums, StoryVerse story videos and AnimeVerse anime episodes. Filter with kind.
+
+Required permission: `read`. MCP tool: `list_productions`.
+
+<ParamField query="kind" type="string">
+  Only this kind. One of: `dupe`, `inkverse`, `arcade`, `hitverse`, `storyverse`, `animeverse`, `motion`.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Page size (default 20). Range: 1–50.
+</ParamField>
+
+<ParamField query="starting_after" type="integer">
+  Cursor: last production id of the previous page.
+</ParamField>
